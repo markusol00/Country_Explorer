@@ -1,78 +1,109 @@
+
 .card {
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 16px;
-  margin: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  height: 50px;
-  width: 600px;
+  gap: 1.2rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 145px;
+  box-sizing: border-box;
+  padding: 1.3rem;
+  background-color: white;
+  border: 1px solid #dce4d8;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(30, 60, 35, 0.06);
+  transition: box-shadow 0.2s, transform 0.2s;
 }
-.card h2{
-    margin: 0;
-    white-space: normal;
-    overflow-wrap: break-word;
-    line-height: 1.1;
 
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(30, 60, 35, 0.1);
 }
+
+.country-information-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.countryinfo {
+  min-width: 0;
+}
+
+.flagicon {
+  font-size: 3rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #20392a;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+
 .card h2.long-name {
-    font-size: 1rem;
-    max-width: 400px;
-}
-.continent{
-    margin-top: 0;
+  font-size: 1.1rem;
 }
 
-.card section{
-    display: flex;
-    gap: 15px;
-}
-.flagicon{
-    font-size: 3rem;
-    justify-content: center;
-}
-.card div{
-    justify-content: center;
-}
-.linkButton{
-    align-content: center;
-    padding-left: 15px;
-    padding-right: 15px;
-    padding-top: 5px;
-    padding-bottom: 5px;
-    font-size: 15px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    text-decoration: none;
-    color: black;
-}
-.country-information-container{
-    display: flex;
-    gap: 1rem;
-
+.continent {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  color: #788379;
 }
 
-.status-container{
-    justify-content: space-between;
-
-}
-.status{
-    align-content: center;
-    margin:0px 15px 0px 0px;
-    padding: 0.5rem;
-    border-radius: 5px;
-    color: white;
-    font-weight:bold;
-}
-.status.wishlist {
-    background-color: lightblue;
+.status-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
 }
 
-.status.planned {
-    background-color: orange;
+.status {
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
 }
 
 .status.visited {
-    background-color: lightgreen;
+  background-color: #dcefd4;
+  color: #31662a;
+}
+
+.status.wishlist {
+  background-color: #dceef5;
+  color: #28617a;
+}
+
+.status.planning,
+.status.planned {
+  background-color: #fff0ce;
+  color: #89621d;
+}
+
+.linkButton {
+  margin-left: auto;
+  padding: 0.5rem 1rem;
+  border: 1px solid #b8cdb8;
+  border-radius: 7px;
+  text-decoration: none;
+  color: #285536;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.linkButton:hover {
+  background-color: #285536;
+  color: white;
+}
+.status-and-button-container{
+    display: flex;
+    align-items: center;
 }

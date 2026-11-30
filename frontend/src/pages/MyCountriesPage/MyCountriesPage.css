@@ -1,28 +1,202 @@
+.my-countries-page{
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 2.5rem;
+    box-sizing: border-box;
+    background: linear-gradient(
+         135deg,
+    #f7f8f3,
+    #edf3e9
+    );
+     color: #20392a;
+}
+.my-countries-heading{
+      margin-bottom: 2rem;
+  border-left: 5px solid #76a36b;
+  padding-left: 1.2rem;
+
+}
+.my-countries-heading h1 {
+  font-size: 2.3rem;
+  color: #183b25;
+  margin: 0 0 0.5rem;
+}
+
+.my-countries-heading p {
+  color: #68766b;
+  margin: 0;
+  font-size: 1rem;
+}
 .statusFilterbar{
-    margin-bottom: 2rem
+    margin-bottom: 1.5rem
 
 }
 .statusFilterbar ul {
-    display: flex;
-    flex-direction: row;
-    gap: 3.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0.4rem;
+  margin: 0;
+  width: fit-content;
+  background: white;
+  border: 1px solid #dce5d9;
+  border-radius: 12px;
 }
-.statusFilterbar ul li {
-    display: flex;
-    flex-direction: row;
-    list-style-type: none;
+.statusFilterbar ul li button {
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #405347;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
-.statusFilterbar ul li button{
-    background: none;
-    border: none;
+
+.statusFilterbar ul li button.selected {
+  background-color: #285536;
+  color: white;
+  font-weight: 600;
 }
-.statusFilterbar ul li button.selected{
-    color: green;
-    border-bottom: 1px solid #ccc;
-    font-weight: bold;
+
+.statusFilterbar ul li button:not(.selected):hover {
+  background-color: #eaf1e7;
 }
-.statusFilterbar ul li button:hover{
-    color: green;
-    border-bottom: 1px solid #ccc;
+
+/* SEARCH AND FILTERS */
+
+.country-filter-controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.country-filter-controls input,
+.country-filter-controls select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.9rem 1rem;
+  border: 1px solid #c6d5c4;
+  border-radius: 9px;
+  background-color: white;
+  color: #304637;
+  font-size: 0.95rem;
+}
+
+.country-filter-controls select {
+  cursor: pointer;
+}
+
+.country-filter-controls input:focus,
+.country-filter-controls select:focus {
+  outline: 2px solid #86ac7e;
+  outline-offset: 2px;
+}
+
+.country-result-count {
+  color: #748176;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+/* COUNTRY GRID */
+
+.my-countries-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+/* PAGINATION */
+
+.country-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2.5rem;
+}
+
+.country-pagination button {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 0.6rem;
+  border: 1px solid #d4e0d1;
+  border-radius: 8px;
+  background-color: white;
+  color: #285536;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.country-pagination button.active-page {
+  background-color: #285536;
+  color: white;
+  border-color: #285536;
+}
+
+.country-pagination button:not(.active-page):not(:disabled):hover {
+  background-color: #e2eddf;
+}
+
+.country-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* EMPTY STATE */
+
+.countries-empty-state {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: #68766b;
+}
+
+.countries-empty-state span {
+  font-size: 3rem;
+}
+
+.countries-empty-state h2 {
+  color: #285536;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+  .my-countries-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .country-filter-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .country-filter-controls input {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .my-countries-page {
+    padding: 1.2rem;
+  }
+
+  .country-filter-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .statusFilterbar ul li button {
+    padding: 0.7rem;
+  }
+
+  .my-countries-heading h1 {
+    font-size: 1.8rem;
+  }
 }
 
